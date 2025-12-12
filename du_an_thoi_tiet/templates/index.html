@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Theo Dõi Thời Tiết Thực Tế</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f7f6; color: #333; padding: 20px; }
+        .container { max-width: 800px; margin: auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        h1 { color: #007bff; border-bottom: 2px solid #007bff; padding-bottom: 10px; margin-bottom: 20px; text-align: center; }
+        .current-data { background-color: #e0f7fa; padding: 20px; border-radius: 8px; margin-bottom: 30px; border: 1px solid #b2ebf2; }
+        .current-data h2 { color: #00bcd4; margin-top: 0; }
+        .temp, .humid { font-size: 2.5em; font-weight: bold; margin: 5px 0; display: inline-block; width: 48%; }
+        .temp i, .humid i { font-size: 0.5em; font-weight: normal; display: block; color: #666; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: center; }
+        th { background-color: #3f51b5; color: white; }
+        .schedule { background-color: #fff3cd; padding: 10px; border-radius: 5px; color: #856404; margin-bottom: 20px; text-align: center; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>☁️ Theo Dõi Nhiệt Độ & Độ Ẩm (Tam Hiệp)</h1>
+        
+        <div class="schedule">
+            Lần cập nhật dữ liệu tiếp theo: {{ next_run }} (10:10:00 AM hàng ngày)
+        </div>
+
+        {% if current %}
+        <div class="current-data">
+            <h2>Dữ Liệu Mới Nhất (Ngày {{ current.date }}):</h2>
+            <div class="temp">
+                {{ current.temperature }}°C
+                <i>Nhiệt độ</i>
+            </div>
+            <div class="humid">
+                {{ current.humidity }}%
+                <i>Độ ẩm</i>
+            </div>
+        </div>
+        {% else %}
+        <div class="current-data">
+            Chưa có dữ liệu nào được ghi nhận. Vui lòng đợi đến 10:10 AM.
+        </div>
+        {% endif %}
+
+        <h2>Lịch Sử Các Ngày Đã Ghi Nhận</h2>
+        {% if history %}
+        <table>
+            <tr>
+                <th>Ngày</th>
+                <th>Nhiệt độ (°C)</th>
+                <th>Độ ẩm (%)</th>
+            </tr>
+            {% for record in history %}
+            <tr>
+                <td>{{ record.date }}</td>
+                <td>{{ record.temperature }}</td>
+                <td>{{ record.humidity }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% else %}
+            <p>Chưa có dữ liệu lịch sử nào.</p>
+        {% endif %}
+
+    </div>
+</body>
+</html>

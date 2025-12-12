@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Bảng Xếp Hạng Game</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f0f0f5; padding: 20px; }
+        .container { max-width: 650px; margin: auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 0 15px rgba(0,0,0,0.1); }
+        h1 { color: #333; text-align: center; }
+        form { margin-bottom: 20px; padding: 15px; border: 1px dashed #ccc; border-radius: 5px; text-align: center;}
+        input[type="text"], input[type="number"] { padding: 8px; margin-right: 10px; border: 1px solid #ddd; border-radius: 4px; }
+        input[type="submit"] { background-color: #007bff; color: white; padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer; }
+        input[type="submit"]:hover { opacity: 0.9; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background-color: #4CAF50; color: white; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏆 Bảng Xếp Hạng Người Chơi</h1>
+
+        <form method="POST">
+            <h3>Thêm điểm của bạn:</h3>
+            <input type="text" name="ten_nguoi_choi" placeholder="Tên" required>
+            <input type="number" name="so_lan_thang" placeholder="Số lần thắng" required>
+            <input type="submit" value="Lưu Điểm">
+        </form>
+
+        <table>
+            <tr>
+                <th>Hạng</th>
+                <th>Tên Người Chơi</th>
+                <th>Số Lần Thắng</th>
+                <th>Hành động</th> </tr>
+            {% for diem in bang_diem %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ diem.ten_nguoi_choi }}</td>
+                <td>{{ diem.so_lan_thang }}</td>
+                
+                <td>
+                    <form method="POST" action="{{ url_for('xoa_diem', score_id=diem.id) }}" style="display:inline;">
+                        <input type="submit" value="Xóa" 
+                               style="background-color: #dc3545; color: white; padding: 5px 10px; border: none; border-radius: 4px; cursor: pointer;"
+                               onclick="return confirm('Bạn có chắc chắn muốn xóa điểm số này không?');">
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+
+    </div>
+</body>
+</html>
