@@ -1,5 +1,5 @@
 # Tác vụ này chạy độc lập với web server
-from app import db, app, fetch_and_save_weather, WeatherRecord
+from app import db, app, fetch_and_save_weather # Import hàm và đối tượng từ app.py
 from apscheduler.schedulers.background import BackgroundScheduler
 import atexit
 from datetime import datetime
